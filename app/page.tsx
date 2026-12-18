@@ -1,4 +1,3 @@
-import Image from "next/image";
 import AddProductPage from "./features/products/pages/AddProductPage";
 export default function Home() {
   return (

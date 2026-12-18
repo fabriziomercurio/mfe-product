@@ -1,25 +1,30 @@
 'use client'
-
 import { useEffect, useState } from "react";
 import { storeProduct } from "../api/ProductApi";
+import { Product } from "../types/Product";
 
 export function UseStoreProduct() { 
 
-    const [product,setProduct] = useState({name:"",description:"",price:""}); 
+    const [product,setProduct] = useState<Product>({name:"",description:"",price:""}); 
+    const [description,setDescription] = useState<string>("")
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {        
         let {name, value} = e.target;  
-        console.log('name: ', name, 'value: ', value); 
 
         setProduct(prev => ({ 
             ...prev, 
             [name]: value 
-        }));
+        })); 
+
+        if(name === 'description') 
+        {
+            setDescription(value); 
+        }
     } 
 
     useEffect(() => {
-        console.log("stampa prodotto", product);
-    }, [product])
+        console.log("print product", product);
+    }, [product]) 
 
     const submit = async (e:any) => { 
         e.preventDefault(); 
@@ -37,5 +42,5 @@ export function UseStoreProduct() {
         }
     }
 
-    return {submit, handleInputChange}
+    return {submit, handleInputChange, description}
 }
