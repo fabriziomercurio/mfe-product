@@ -21,7 +21,8 @@ const AddProduct = (props: {
     description: string,
     handleTopPopup: any,
     isOpen: boolean,
-    setIsOpen: (open: boolean) => void;
+    setIsOpen: (open: boolean) => void; 
+    handleKeywordsChange:any
 }) => {
     return (<>
         <Sheet>
@@ -53,7 +54,6 @@ const AddProduct = (props: {
                           ></textarea>
                       </div>
                       <div className="grid grid-cols-3 gap-4">
-
                           <button type="submit" disabled={(props.description === "") ? false : true} onClick={props.handleTopPopup} className="bg-blue-500 text-white font-bold py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed">
                               Button
                           </button>
@@ -66,7 +66,7 @@ const AddProduct = (props: {
                 </form>
             </SheetContent>
         </Sheet>
-        <AddTopOpen isOpen={props.isOpen} setIsOpen={props.setIsOpen} />
+        <AddTopOpen isOpen={props.isOpen} setIsOpen={props.setIsOpen} handleKeywordsChange={props.handleKeywordsChange} submit={props.submit}/>
     </>)
 }
 

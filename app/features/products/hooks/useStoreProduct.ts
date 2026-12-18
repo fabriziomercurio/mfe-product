@@ -5,7 +5,7 @@ import { Product } from "../types/Product";
 
 export function UseStoreProduct() { 
 
-    const [product,setProduct] = useState<Product>({name:"",description:"",price:""}); 
+    const [product,setProduct] = useState<Product>({name:"",description:"",price:"",keywords:[]}); 
     const [description,setDescription] = useState<string>("")
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {        
@@ -22,6 +22,14 @@ export function UseStoreProduct() {
         }
     } 
 
+    const handleKeywordsChange = (newKeywords: string[]) => { 
+        console.log('keywords => ', newKeywords)
+        setProduct(prev => ({
+            ...prev,
+            keywords: newKeywords
+        }));
+    };
+
     useEffect(() => {
         console.log("print product", product);
     }, [product]) 
@@ -33,14 +41,15 @@ export function UseStoreProduct() {
         res.append("name",product.name); 
         res.append("price",product.price); 
         res.append("description",product.description);  
+        res.append("keywords",JSON.stringify(product.keywords))
 
         try {
             const data = await storeProduct(res);
-            console.log("Server Response: ", data)
+            console.log("Server Response: ", data) 
         } catch (error) {
             console.log("Error: ", error); 
         }
     }
 
-    return {submit, handleInputChange, description}
+    return {submit, handleInputChange, description, handleKeywordsChange}
 }

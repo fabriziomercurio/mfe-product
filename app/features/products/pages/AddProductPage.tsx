@@ -4,13 +4,13 @@ import AddProduct from "../components/AddProduct";
 import { UseStoreProduct } from "../hooks/useStoreProduct";
 
 const AddProductPage = () => { 
-     const {submit, handleInputChange, description} = UseStoreProduct(); 
+     const {submit, handleInputChange, description, handleKeywordsChange} = UseStoreProduct(); 
      const {topPopup,isOpen, setIsOpen} = useTopPopup(); 
      
      return(<>
       {<AddProduct submit={submit} handleInputChange={handleInputChange} 
       description={description} handleTopPopup={topPopup} 
-      isOpen={isOpen} setIsOpen={setIsOpen} />}
+      isOpen={isOpen} setIsOpen={setIsOpen} handleKeywordsChange={handleKeywordsChange}/>}
       </>)
 }
 

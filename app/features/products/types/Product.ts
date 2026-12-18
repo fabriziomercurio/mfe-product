@@ -1,5 +1,6 @@
 export type Product = {
     name: string;
     description:string; 
-    price:string
+    price:string; 
+    keywords:string[]
 };
