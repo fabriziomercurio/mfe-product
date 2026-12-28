@@ -1,47 +1,31 @@
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetDescription, SheetTitle } from "@/components/ui/sheet"
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceLine,
-  TraceTitle,
-} from "@/components/ui/trace"
-import AddTagInput from "./AddTagInput";
+import {Trace,TraceCollapsible,TraceCollapsibleContent,TraceCollapsibleTrigger,TraceLine,TraceTitle} from "@/components/ui/trace"
+import { AddTagInput } from "./AddTagInput";
 import { useState } from "react";
 
-const AddTopOpen = (props: {
-  isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
-  handleKeywordsChange: any;
-  generateAI: (e: React.FormEvent<HTMLFormElement>) => void;
-  descriptionGenerateAI: string;
-  descriptionAIPassed: any;
-  isLoading?: boolean;
-}) => {
-  const [tags, setTags] = useState<string[]>(["Modern", "Slim"]); 
+const AddTopOpen = (props: AddTopOpenProps) => {
+
   const [isThinkingOpen, setIsThinkingOpen] = useState(true);
   const [internalLoading, setInternalLoading] = useState(false);
   
   const loading = props.isLoading ?? internalLoading;
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log("Generazione IA avviata...");
-    
-    setInternalLoading(true);
-    
-    try {
-      // Creiamo una promessa che esegue la tua funzione di generazione
-      const aiPromise = props.generateAI ? props.generateAI(e) : Promise.resolve();
-      
-      // CREHIAMO UN RITARDO MINIMO (es. 1.8 secondi) 
-      // Questo assicura che l'animazione di "Thinking" si veda sempre chiaramente, 
-      // anche se l'IA risponde in un millisecondo.
-      const minDelay = new Promise((resolve) => setTimeout(resolve, 1800));
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => { 
 
-      // Aspettiamo che finiscano ENTRAMBI (la risposta dell'IA e il tempo minimo)
+    e.preventDefault();    
+    setInternalLoading(true);   
+
+    try {
+      
+      const aiPromise = props.generateDescriptionAIMethod ? props.generateDescriptionAIMethod({
+      name: props.name,
+      keywords: props.tags
+    }) : Promise.resolve();  
+      
+      // create delay (es. 1.8 secondi) 
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 1800));
+      // waiting for both of them to finish
       await Promise.all([aiPromise, minDelay]);
       
     } catch (error) {
@@ -51,10 +35,10 @@ const AddTopOpen = (props: {
     }
   };
 
-  return (
+  return ( 
+  
     <Sheet open={props.isOpen} onOpenChange={props.setIsOpen}>
-      <SheetContent side="top" className="mx-auto max-w-2xl rounded-b-2xl shadow-xl border-b border-x p-6">
-        
+      <SheetContent side="top" className="mx-auto max-w-2xl rounded-b-2xl shadow-xl border-b border-x p-6">        
         <SheetHeader className="mb-4">
           <SheetTitle className="text-xl font-semibold tracking-tight">Generazione Descrizione con IA</SheetTitle>
           <SheetDescription className="text-sm text-muted-foreground">
@@ -62,25 +46,22 @@ const AddTopOpen = (props: {
           </SheetDescription>
         </SheetHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-6">    
-          
+        <form onSubmit={handleSubmit} className="space-y-6">            
           <div className="space-y-2">
             <label className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Parole chiave / Tag
             </label>
             <div className="rounded-lg border bg-card p-3 shadow-sm transition-colors focus-within:ring-2 focus-within:ring-ring">
-              <AddTagInput 
-                value={tags} 
-                onChange={(newTags) => { 
-                  setTags(newTags);             
-                  props.handleKeywordsChange(newTags); 
+             <AddTagInput       
+                value={props.tags} 
+                onChange={(newTags:string[]) => { 
+                props.setTags(newTags); 
                 }}
                 placeholder="Premi Invio per aggiungere..." 
               />
             </div>
           </div> 
 
-          {/* SEZIONE TRACE / ANIMAZIONE PENSIERO IA */}
           {loading && (
             <div className="rounded-lg border bg-muted/40 p-4 transition-all">
               <Trace>
@@ -98,11 +79,10 @@ const AddTopOpen = (props: {
             </div>
           )}
 
-          {/* Sezione Risultato IA (Mostrato solo se esiste e non sta caricando) */}
-          {props.descriptionGenerateAI && !loading && (
+          {props.descriptionAI && !loading && (
             <div className="rounded-lg border border-gray-200 bg-gray-50/50 dark:bg-gray-900/40 dark:border-gray-800 p-4 transition-all">
               <p className="mt-2 text-base font-medium text-gray-500 leading-relaxed">
-                {props.descriptionGenerateAI} 
+                {props.descriptionAI} 
               </p>
             </div>
           )}         
@@ -110,7 +90,7 @@ const AddTopOpen = (props: {
           <SheetFooter className="flex items-center justify-end gap-3 pt-2 border-t">
             <button 
               type="submit" 
-              disabled={tags.length === 0 || loading} 
+              disabled={props.tags.length === 0 || loading} 
               className="inline-flex items-center justify-center rounded-md bg-black px-4 py-2 text-sm font-medium text-white shadow hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Generazione in corso..." : "Genera con IA"}
@@ -118,9 +98,9 @@ const AddTopOpen = (props: {
 
             <Button 
               type="button" 
-              onClick={() => props.descriptionAIPassed(props.descriptionGenerateAI)} 
+              onClick={() => props.descriptionAIPassed(props.descriptionAI)} 
               variant="outline"
-              disabled={!props.descriptionGenerateAI || loading}
+              disabled={!props.descriptionAI || loading}
               className="border-black-500 text-black-600 hover:bg-black-50 dark:hover:bg-black-950/50 px-4"
             >
               OK / Conferma

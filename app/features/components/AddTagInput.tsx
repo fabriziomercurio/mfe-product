@@ -11,13 +11,16 @@ interface TagInputProps {
   className?: string;
 }
 
-export default function AddTagInput({
+export function AddTagInput({
   value = [],  	
   onChange,
   placeholder = "Aggiungi un tag...",
   className,
 }: TagInputProps) {
+
   const [inputValue, setInputValue] = useState<string>("");
+
+  const safeValue = Array.isArray(value) ? value : []; 
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" || e.key === ",") {
@@ -41,14 +44,15 @@ export default function AddTagInput({
     onChange(value.filter((tag) => tag !== tagToRemove));
   };
 
-     return (
+     return (     
     <div
       className={cn(
         "flex min-h-10 w-full flex-wrap items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
         className
       )}
     >
-      {value.map((tag) => (
+      {     
+      safeValue.map((tag) => ( 
         <Badge key={tag} variant="secondary" className="gap-1 pr-1">
           {tag}
           <Button
@@ -75,5 +79,3 @@ export default function AddTagInput({
     </div>
   );
 }
-
-//  export default AddTagInput

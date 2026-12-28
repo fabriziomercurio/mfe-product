@@ -3,32 +3,10 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import {
-    Sheet,
-    SheetClose,
-    SheetContent,
-    SheetDescription,
-    SheetFooter,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from "@/components/ui/sheet"
+import {Sheet,SheetClose,SheetContent,SheetDescription,SheetFooter,SheetHeader,SheetTitle,SheetTrigger} from "@/components/ui/sheet"
 import AddTopOpen from "../../components/AddTopOpen";
 
-const AddProduct = (props: {
-    submit: (e: React.FormEvent<HTMLFormElement>) => void,
-    handleInputChange: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>,
-    description: string,
-    name: string, 
-    handleTopPopup: any,
-    isOpen: boolean,
-    setIsOpen: (open: boolean) => void; 
-    handleKeywordsChange:any,
-    generateAI: (e: React.FormEvent<HTMLFormElement>) => void, 
-    descriptionGenerateAI:string,
-
-    descriptionAIPassed:any 
-}) => {
+const AddProduct = (props: AddProductProps) => {
     return (<>
         <Sheet>
             <SheetTrigger render={<Button variant="outline">Open</Button>} />
@@ -76,8 +54,15 @@ const AddProduct = (props: {
                 </form>
             </SheetContent>
         </Sheet> 
-        <AddTopOpen isOpen={props.isOpen} setIsOpen={props.setIsOpen} handleKeywordsChange={props.handleKeywordsChange} 
-        generateAI={props.generateAI} descriptionGenerateAI={props.descriptionGenerateAI} descriptionAIPassed={props.descriptionAIPassed} />
+        <AddTopOpen isOpen={props.isOpen} setIsOpen={props.setIsOpen}
+        generateDescriptionAIMethod={props.generateDescriptionAIMethod} 
+        descriptionAI={props.descriptionAI} 
+        descriptionAIPassed={props.descriptionAIPassed}        
+        tags={props.tags} 
+        setTags={props.setTags}
+        name={props.name}
+
+        />
     </>)
 }
 
