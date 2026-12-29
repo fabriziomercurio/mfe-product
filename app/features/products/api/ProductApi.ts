@@ -35,7 +35,45 @@ export async function getProducts()
     }
 
     return data;
-}
+} 
+
+export async function getProduct(id:number) 
+{   
+    const response = await fetch(`http://localhost:8000/api/product-edit/${id}/`, {
+        method: "GET"
+    });  
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => null);
+
+        throw new Error(
+            errorData?.error || `HTTP ${response.status} - Error fetching products`
+        );
+    }
+
+    return response.json();
+} 
+
+export async function updateProduct(id:number,payload:FormData) 
+{   
+    const response = await fetch(`http://localhost:8000/api/product-update/${id}/`,{
+        method: "PUT",
+        body: payload
+    });
+
+    const data = await response.json().catch(() => null); 
+
+    if (!response.ok) {     
+
+        throw new Error( 
+            data?.message || `HTTP ${response.status} - Error fetching products`
+        );
+    }
+
+    return data; 
+} 
+
+
 
 export async function generateDescriptionAI(payload:any)
 {
