@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import {Sheet,SheetClose,SheetContent,SheetDescription,SheetFooter,SheetHeader,SheetTitle,SheetTrigger} from "@/components/ui/sheet"
 import AddTopOpen from "../../components/AddTopOpen";
 
-const AddProduct = (props: AddProductProps) => {
+export default function AddProduct(props: AddProductProps){
     return (<>
         <Sheet>
             <SheetTrigger render={<Button variant="outline">Open</Button>} />
@@ -66,4 +66,4 @@ const AddProduct = (props: AddProductProps) => {
     </>)
 }
 
-export default AddProduct; 
+ 

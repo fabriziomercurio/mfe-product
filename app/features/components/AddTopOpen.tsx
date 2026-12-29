@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetDescription, SheetT
 import {Trace,TraceCollapsible,TraceCollapsibleContent,TraceCollapsibleTrigger,TraceLine,TraceTitle} from "@/components/ui/trace"
 import { AddTagInput } from "./AddTagInput";
 import { useState } from "react";
+import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 
 const AddTopOpen = (props: AddTopOpenProps) => {
 
@@ -95,16 +96,19 @@ const AddTopOpen = (props: AddTopOpenProps) => {
             >
               {loading ? "Generazione in corso..." : "Genera con IA"}
             </button>
-
-            <Button 
-              type="button" 
-              onClick={() => props.descriptionAIPassed(props.descriptionAI)} 
-              variant="outline"
-              disabled={!props.descriptionAI || loading}
-              className="border-black-500 text-black-600 hover:bg-black-50 dark:hover:bg-black-950/50 px-4"
-            >
-              OK / Conferma
-            </Button>
+            <SheetPrimitive.Close
+              data-slot="sheet-close"
+              render={
+                <Button
+                  type="button"
+                  onClick={() => props.descriptionAIPassed(props.descriptionAI)}
+                  variant="outline"
+                  disabled={!props.descriptionAI || loading}
+                  className="border-black-500 text-black-600 hover:bg-black-50 dark:hover:bg-black-950/50 px-4">
+                  OK / Conferma
+                </Button>}>
+              <span className="sr-only">Close</span>
+            </SheetPrimitive.Close>
           </SheetFooter>
         </form>
       </SheetContent>

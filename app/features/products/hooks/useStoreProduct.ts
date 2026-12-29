@@ -28,13 +28,6 @@ export function UseStoreProduct() {
         }
     } 
 
-    // const handleKeywordsChange = (newKeywords: string[]) => { 
-    //     setProduct(prev => ({
-    //         ...prev,
-    //         keywords: newKeywords
-    //     }));
-    // };  
-
     useEffect(() => {
         console.log("print product", product);
     }, [product]) 
@@ -52,8 +45,8 @@ export function UseStoreProduct() {
         console.log('submit press', product) 
         const res = new FormData; 
         res.append("name",product.name); 
-        res.append("price",product.price); 
-        res.append("description",product.description);  
+        res.append("price",product.price ?? ''); 
+        res.append("description",product.description ?? '');  
         res.append("keywords",JSON.stringify(product.keywords))
 
         try {
