@@ -19,7 +19,24 @@ export function UseUpdateProduct(initialProduct?: Product) {
             ...prev, 
             [name]: value 
         }));        
-    } 
+
+        console.log("handleInputChange", value) 
+
+        if (name === 'description') { 
+            console.log('sono qui', value)
+            setProduct(prev => ({ 
+            ...prev, 
+            [name]: value 
+        })); 
+        }
+    }  
+
+    const descriptionAIPassed = (descr: string) => {
+        setProduct(prev => ({
+            ...prev,
+            description: descr
+        }));
+    };
 
     useEffect(() => {
         if (initialProduct) {
@@ -44,5 +61,5 @@ export function UseUpdateProduct(initialProduct?: Product) {
           }
         }
 
-    return {submit, handleInputChange, product}
+    return {submit, handleInputChange, product, descriptionAIPassed}
 }

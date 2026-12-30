@@ -5,7 +5,7 @@ import { Product } from "../types/Product";
 import { getProduct } from "../api/ProductApi";
 
 export function UseGetProduct() {
-    const [product, setProduct] = useState<Product>({name: '',description:'',price:''}); 
+    const [product, setProduct] = useState<Product>({name: '',description:'',price:''});  
 
     const params = useParams();
     const numericId = Number(params.id);  

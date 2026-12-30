@@ -1,8 +1,22 @@
+import AddTopOpen from "../../components/AddTopOpen";
 import { Product } from "../types/Product";
 
-export default function ProductDetail({product,submit,handleInputChange}: {product: Product;
+export default function ProductDetail({product,submit,handleInputChange,handleTopPopup,isOpen,setIsOpen,
+     generateDescriptionAIMethod, descriptionAI, descriptionAIPassed, tags , setTags, name
+}: {product: Product;
     submit?: (e: React.FormEvent<HTMLFormElement>) => void;
     handleInputChange?: React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+    handleTopPopup: React.MouseEventHandler<HTMLButtonElement>;  
+    isOpen: boolean;
+    setIsOpen: (open: boolean) => void;
+    generateDescriptionAIMethod: (product: { name: string; keywords: string[]; }) => Promise<{ message: string } | undefined>;
+    descriptionAI: string;
+    descriptionAIPassed: (description: string) => void; 
+    tags: any;
+    setTags: any;
+    name:string; 
+
+    // description:string
 }) {
     if (!product) {
         return (
@@ -10,9 +24,20 @@ export default function ProductDetail({product,submit,handleInputChange}: {produ
                 Caricamento in corso...
             </div>
         );
-    }
+    } 
 
-    return (
+    return (<> 
+ <AddTopOpen 
+    isOpen={isOpen} 
+    setIsOpen={setIsOpen}
+    generateDescriptionAIMethod={generateDescriptionAIMethod} 
+    descriptionAI={descriptionAI} 
+    descriptionAIPassed={descriptionAIPassed}  
+    tags={tags} 
+    setTags={setTags}
+    name={name}
+/>
+        
         <form 
             onSubmit={submit} 
             className="max-w-xl mx-auto p-6 bg-white rounded-xl border border-slate-200 shadow-sm space-y-6"
@@ -21,7 +46,18 @@ export default function ProductDetail({product,submit,handleInputChange}: {produ
             <div className="border-b border-slate-100 pb-4">
                 <span className="text-xs font-semibold tracking-wider text-indigo-600 uppercase">
                     Modifica Prodotto
-                </span>
+                </span> 
+
+                <div className="grid grid-cols-3 gap-4">
+                          {/* <button type="button" disabled={(props.description === "" && props.name !== "") ? false : true} onClick={props.handleTopPopup} className="bg-white text-black border  */}
+                          <button type="button" disabled={(product.description === "" && product.name !== "") ? false : true} onClick={handleTopPopup} className="bg-white text-black border 
+                          border-black hover:bg-neutral-100 dark:bg-neutral-900 dark:text-white dark:border-white 
+                          dark:hover:bg-neutral-800 font-bold py-2 px-4 rounded transition-colors disabled:opacity-50 
+                          disabled:cursor-not-allowed shadow-sm">
+                              Description AI 
+                          </button>
+                      </div>
+
                 <input 
                     type="text" 
 
@@ -66,7 +102,9 @@ export default function ProductDetail({product,submit,handleInputChange}: {produ
                         className="w-32 text-lg font-semibold text-slate-900 bg-slate-50/50 border border-slate-200 rounded-md px-3 py-1.5 focus:bg-white focus:border-indigo-600 focus:outline-none transition-all"
                         required
                     />
-                </div>
+                </div> 
+
+                
 
                 <div className="flex gap-3">
                     <button 
@@ -84,6 +122,10 @@ export default function ProductDetail({product,submit,handleInputChange}: {produ
                     </button>
                 </div>
             </div>
-        </form>
+        </form> 
+
+
+</>
+
     );
 }
