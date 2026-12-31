@@ -7,10 +7,10 @@ import { useParams } from "next/navigation";
 export function UseUpdateProduct(initialProduct?: Product) {
 
     const [product,setProduct] = useState<Product>({name:"",description:"",price:""}); 
+    const [isOpen,setIsOpen] = useState<boolean>(true); 
 
     const params = useParams();
     const numericId = Number(params.id);  
-
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {        
         let {name, value} = e.target;  
@@ -47,6 +47,8 @@ export function UseUpdateProduct(initialProduct?: Product) {
 
     const submit = async (e:any) => { 
        e.preventDefault(); 
+       console.log("sono qui ")
+       setIsOpen(false);
        console.log('submit press', product) 
        const res = new FormData; 
        res.append("name",product.name);       

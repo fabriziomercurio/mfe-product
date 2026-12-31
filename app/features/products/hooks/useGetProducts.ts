@@ -17,9 +17,10 @@ export function useGetProducts() {
         }
     }
     
-    useEffect(() => {
+    useEffect(() => { 
+        console.log()
         fetchProducts();
-    }, [])
+    }, [fetchProducts]);
 
     return {products,fetchProducts}
 }

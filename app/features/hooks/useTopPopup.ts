@@ -6,7 +6,8 @@ export function useTopPopup()
 
     const topPopup = (e:React.MouseEvent) => { 
         e.preventDefault(); 
-        setIsOpen(true);  
+        setIsOpen(true); 
+        console.log(isOpen) 
     } 
 
     return {topPopup,isOpen,setIsOpen}

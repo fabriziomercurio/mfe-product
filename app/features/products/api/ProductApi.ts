@@ -23,8 +23,9 @@ export async function storeProduct(payload:FormData)
 export async function getProducts() 
 {
     const response = await fetch(`http://localhost:8000/api/products/`,{
-        method: "GET"
-    }); 
+            method: "GET",
+            cache: "no-store",
+        }); 
     
     const data = await response.json().catch(() => null); 
 
@@ -56,6 +57,13 @@ export async function getProduct(id:number)
 
 export async function updateProduct(id:number,payload:FormData) 
 {   
+    if (payload instanceof FormData) {
+        console.log("--- Stampo i dati del FormData ---");
+        for (const [key, value] of payload.entries()) {
+            console.log(`${key}:`, value);
+        }
+    }
+    
     const response = await fetch(`http://localhost:8000/api/product-update/${id}/`,{
         method: "PUT",
         body: payload
@@ -75,14 +83,22 @@ export async function updateProduct(id:number,payload:FormData)
 
 
 
-export async function generateDescriptionAI(payload:any)
+export async function generateDescriptionAI(payload:FormData)
 {
+    if (payload instanceof FormData) {
+        console.log("--- Stampo i dati del FormData ---");
+        for (const [key, value] of payload.entries()) {
+            console.log(`${key}:`, value);
+        }
+    }
+    
     const response = await fetch(`http://localhost:8000/api/product-description-generate-ai/`,{
         method: "POST", 
         body: payload
     }); 
 
     const data = await response.json().catch(() => null); 
+    console.log("DESCRIZIONE RICEVUTA:", data.message);
 
     if (!response.ok) {
         throw new Error( 

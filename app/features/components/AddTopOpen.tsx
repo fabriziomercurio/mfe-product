@@ -16,7 +16,7 @@ const AddTopOpen = (props: AddTopOpenProps) => {
 
     e.preventDefault();    
     setInternalLoading(true);   
-
+console.log("props __ ", props.tags )
     try {
       
       const aiPromise = props.generateDescriptionAIMethod ? props.generateDescriptionAIMethod({

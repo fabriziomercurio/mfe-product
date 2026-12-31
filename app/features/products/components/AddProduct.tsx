@@ -9,7 +9,7 @@ import AddTopOpen from "../../components/AddTopOpen";
 export default function AddProduct(props: AddProductProps){
     return (<>
         <Sheet>
-            <SheetTrigger render={<Button variant="outline">Open</Button>} />
+            <SheetTrigger render={<Button variant="outline" className={`m-3`}>Add Product</Button>} />
             <SheetContent>
                 <form onSubmit={props.submit}>
                   <SheetHeader>

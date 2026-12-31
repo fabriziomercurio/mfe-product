@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ProductProps } from "../interfaces/ProductProps";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Products({ products, fetchProducts }: ProductProps & { fetchProducts: () => void }) {
     
@@ -88,6 +88,7 @@ export default function Products({ products, fetchProducts }: ProductProps & { f
                 displayedProducts.map((product: any, index: number) => {     
                   return (
                     <div key={product.id || index} className="border rounded-lg p-4 shadow-sm">
+                        {product.id}
                       <h3 className="font-semibold text-lg">{product.name}</h3> 
                       {product.description && (
                           <p className="text-gray-500 text-sm mt-1">{product.description}</p>
@@ -98,7 +99,7 @@ export default function Products({ products, fetchProducts }: ProductProps & { f
                       {product.id && (
                           <Link 
                               href={`/features/products/components/${product.id}`}
-                              className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded inline-block mt-3 text-sm"
+                              className="border-1 border-solid hover:bg-gray-100 text-black px-3 py-1 rounded inline-block mt-3 text-sm"
                           >
                               Update
                           </Link>

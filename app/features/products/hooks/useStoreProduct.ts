@@ -9,6 +9,7 @@ export function UseStoreProduct() {
     const [description,setDescription] = useState<string>(""); 
     const [name,setName] = useState<string>(""); 
 
+
     const settersMap: Record<string, (val: string) => void> = {
         name: setName,
         description: setDescription,
@@ -52,6 +53,7 @@ export function UseStoreProduct() {
         try {
             const data = await storeProduct(res);
             console.log("Server Response: ", data) 
+            
         } catch (error) {
             console.log("Error: ", error); 
         }

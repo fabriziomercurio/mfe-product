@@ -1,5 +1,8 @@
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import AddTopOpen from "../../components/AddTopOpen";
 import { Product } from "../types/Product";
+import { Button } from "@base-ui/react";
+
 
 export default function ProductDetail({product,submit,handleInputChange,handleTopPopup,isOpen,setIsOpen,
      generateDescriptionAIMethod, descriptionAI, descriptionAIPassed, tags , setTags, name
@@ -15,9 +18,11 @@ export default function ProductDetail({product,submit,handleInputChange,handleTo
     tags: any;
     setTags: any;
     name:string; 
-
-    // description:string
-}) {
+}) { 
+    if(name) 
+    {
+        console.log(name)
+    }
     if (!product) {
         return (
             <div className="flex items-center justify-center p-8 text-sm text-slate-500">
@@ -27,7 +32,8 @@ export default function ProductDetail({product,submit,handleInputChange,handleTo
     } 
 
     return (<> 
- <AddTopOpen 
+     
+ <AddTopOpen  
     isOpen={isOpen} 
     setIsOpen={setIsOpen}
     generateDescriptionAIMethod={generateDescriptionAIMethod} 
@@ -38,8 +44,10 @@ export default function ProductDetail({product,submit,handleInputChange,handleTo
     name={name}
 />
         
-        <form 
-            onSubmit={submit} 
+        <form onSubmit={(e) => {
+            if (submit) submit(e); // Esegue il salvataggio
+            setIsOpen(false);      // Chiude la tendina
+        }}
             className="max-w-xl mx-auto p-6 bg-white rounded-xl border border-slate-200 shadow-sm space-y-6"
         >
             {/* Intestazione */}
@@ -49,7 +57,6 @@ export default function ProductDetail({product,submit,handleInputChange,handleTo
                 </span> 
 
                 <div className="grid grid-cols-3 gap-4">
-                          {/* <button type="button" disabled={(props.description === "" && props.name !== "") ? false : true} onClick={props.handleTopPopup} className="bg-white text-black border  */}
                           <button type="button" disabled={(product.description === "" && product.name !== "") ? false : true} onClick={handleTopPopup} className="bg-white text-black border 
                           border-black hover:bg-neutral-100 dark:bg-neutral-900 dark:text-white dark:border-white 
                           dark:hover:bg-neutral-800 font-bold py-2 px-4 rounded transition-colors disabled:opacity-50 
@@ -57,11 +64,8 @@ export default function ProductDetail({product,submit,handleInputChange,handleTo
                               Description AI 
                           </button>
                       </div>
-
                 <input 
                     type="text" 
-
-                    
                     onChange={handleInputChange}
                     value={product.name} 
                     name="name"
@@ -114,12 +118,21 @@ export default function ProductDetail({product,submit,handleInputChange,handleTo
                     >
                         Annulla
                     </button>
-                    <button 
-                        type="submit"
-                        className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors bg-slate-900 text-white hover:bg-slate-800 h-9 px-4 py-2 shadow-sm"
-                    >
-                        Salva Modifiche
-                    </button>
+                   
+
+         <div className="flex gap-3">
+    <button 
+        type="submit"
+        onClick={() => setTimeout(() => {
+            window.history.back();
+        }, 500)} // Salva e chiude la tendina
+        className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors bg-slate-900 text-white hover:bg-slate-800 h-9 px-4 py-2 shadow-sm"
+    >
+        Salva Modifiche
+    </button>
+</div>
+
+
                 </div>
             </div>
         </form> 
